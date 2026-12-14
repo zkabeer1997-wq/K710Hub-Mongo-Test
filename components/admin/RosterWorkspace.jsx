@@ -699,6 +699,7 @@ export default function RosterWorkspace({
         open={Boolean(selectedMemberId)}
         member={rows.find((r) => String(r.member_id) === String(selectedMemberId)) || null}
         onClose={() => setSelectedMemberId(null)}
+        showResources={cycleType === 'flamedragon'}
       />
     </div>
   );

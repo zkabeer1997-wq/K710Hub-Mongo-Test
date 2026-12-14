@@ -25,6 +25,8 @@ const PROJECT = {
   availability: 1,
   voice_chat: 1,
   auto_help: 1,
+  gems: 1,
+  march_speedup_50: 1,
   updated_at: 1,
   event_cycle_id: 1,
   event_cycle_label: 1,

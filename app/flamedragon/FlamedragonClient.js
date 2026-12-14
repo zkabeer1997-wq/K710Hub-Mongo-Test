@@ -15,6 +15,9 @@ import {
   AVAILABILITY_OPTIONS,
   VOICE_CHAT_OPTIONS,
   AUTO_HELP_OPTIONS,
+  RESOURCE_COUNT_FIELDS,
+  digitsOnly,
+  displayResourceCount,
   blankCharmSelections,
   blankGovernorGearSelections,
   parseCharmSelections,
@@ -49,6 +52,8 @@ function FlamedragonForm({ identity, intro, heroCatalog }) {
     availability: '',
     voice_chat: '',
     auto_help: '',
+    gems: '',
+    march_speedup_50: '',
     pin: '',
   });
   const [troopErrors, setTroopErrors] = useState({});
@@ -160,6 +165,9 @@ function FlamedragonForm({ identity, intro, heroCatalog }) {
         availability: r.availability || '',
         voice_chat: r.voice_chat || '',
         auto_help: r.auto_help || '',
+        // Gems and speedups are asked fresh each cycle: only this cycle's saved answer fills them.
+        gems: displayResourceCount(result.record?.gems),
+        march_speedup_50: displayResourceCount(result.record?.march_speedup_50),
       }));
     } else {
       setOnFile(null);
@@ -218,7 +226,7 @@ function FlamedragonForm({ identity, intro, heroCatalog }) {
     const response = await fetch('/api/flamedragon', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...form, heroes }),
+      body: JSON.stringify({ ...form, gems: digitsOnly(form.gems), march_speedup_50: digitsOnly(form.march_speedup_50), heroes }),
     });
     const result = await response.json();
     setLoading(false);
@@ -308,6 +316,29 @@ function FlamedragonForm({ identity, intro, heroCatalog }) {
             <div className="member-identity power-mystic-row"><MysticTrialReadout mystic={mystic} /></div>
             <FormErrorSummary errors={powerErrors} focusSignal={errorSignal} id="form-error-summary-power" />
           </section>
+          <section className="troop-section public-section" data-tour="dragon-resources">
+            <div className="section-title-row"><span>Resources</span><h3>Gems and Speedups</h3><p>Enter how many you have right now. Numbers only.</p></div>
+            <div className="resource-count-list">
+              {RESOURCE_COUNT_FIELDS.map(({ key, label }) => (
+                <div className="resource-count-row" key={key}>
+                  <label htmlFor={`fd-${key}`}>{label}</label>
+                  <input
+                    id={`fd-${key}`}
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9,]*"
+                    autoComplete="off"
+                    placeholder="0"
+                    value={form[key]}
+                    onChange={(event) => updateField(key, digitsOnly(event.target.value))}
+                    onBlur={() => updateField(key, displayResourceCount(form[key]))}
+                    onFocus={() => updateField(key, digitsOnly(form[key]))}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+
           <section className="troop-section public-section" data-tour="dragon-timing">
             <div className="section-title-row"><span>Timing</span><h3>Battle Availability</h3><p>Select the window rally planners should count on.</p></div>
             <div className="availability-grid">

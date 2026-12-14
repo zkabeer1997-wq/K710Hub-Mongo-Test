@@ -2,12 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 import { formatUnitLevel } from '../../lib/kvkMembersExport.mjs';
+import { RESOURCE_COUNT_FIELDS, displayResourceCount } from '../../lib/flamedragonForm.mjs';
 
 function Detail({ label, value }) {
   return <div className="admin-drawer-field"><span>{label}</span><strong>{value || '—'}</strong></div>;
 }
 
-export default function MemberDetailsDrawer({ open, member, rallyName, onClose, onDelete, deleting, confirming }) {
+export default function MemberDetailsDrawer({ open, member, rallyName, onClose, onDelete, deleting, confirming, showResources = false }) {
   const drawerRef = useRef(null);
   const closeRef = useRef(null);
   const onCloseRef = useRef(onClose);
@@ -64,6 +65,14 @@ export default function MemberDetailsDrawer({ open, member, rallyName, onClose, 
             <Detail label="Rally" value={rallyName || 'Unassigned'} />
           </div>
         </section>
+        {showResources && (
+          <section className="admin-drawer-section">
+            <h3>Resources</h3>
+            <div className="admin-drawer-grid">
+              {RESOURCE_COUNT_FIELDS.map(({ key, label }) => <Detail key={key} label={label} value={displayResourceCount(member[key])} />)}
+            </div>
+          </section>
+        )}
         <section className="admin-drawer-section">
           <h3>Troop Levels</h3>
           <div className="member-detail-list">

@@ -30,6 +30,8 @@ const PUBLIC_PROJECT = {
   availability: 1,
   voice_chat: 1,
   auto_help: 1,
+  gems: 1,
+  march_speedup_50: 1,
   updated_at: 1,
   _id: 0,
 };
@@ -124,6 +126,8 @@ export async function POST(request) {
       availability: record.availability || null,
       voice_chat: record.voice_chat || null,
       auto_help: record.auto_help || null,
+      gems: record.gems || null,
+      march_speedup_50: record.march_speedup_50 || null,
       updated_at: new Date(),
     };
     const payload = buildMergeSafePayload(fullPayload, body, existing);
