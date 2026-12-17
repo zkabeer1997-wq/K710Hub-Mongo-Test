@@ -112,6 +112,7 @@ const ROUTES = [
   { path: '/tools/dragons-caravan-optimizer', theme: 'armory', auth: 'member', query: `?member_id=${MEMBER_ID}` },
   { path: '/tools/charm-sailing-optimizer', theme: 'armory', auth: 'member', query: `?member_id=${MEMBER_ID}` },
   { path: '/tools/pet-pack-optimizer', theme: 'armory', auth: 'member', query: `?member_id=${MEMBER_ID}` },
+  { path: '/tools/pet-refinement', theme: 'armory', auth: 'member', query: `?member_id=${MEMBER_ID}` },
 
   // theme-console — AdminShell, already unified structurally
   { path: '/admin/dashboard/interest', theme: 'theme-console', auth: 'admin' },
