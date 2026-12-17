@@ -2,11 +2,14 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { TOOLS, TOOL_ICON } from '../../lib/toolHubTools.mjs';
+import { VISIBLE_TOOLS as TOOLS, TOOL_ICON } from '../../lib/toolHubTools.mjs';
 import ToolTileArt from '../../components/tools/ToolTileArt';
 import { TOOL_CATEGORIES, resolveToolCategory, toolFreshness } from '../../lib/toolCategories.mjs';
 
 const CATEGORY_LABEL = Object.fromEntries(TOOL_CATEGORIES.map((c) => [c.id, c.label]));
+// Only offer category tabs that still have a visible tool in them.
+const VISIBLE_CATEGORIES = TOOL_CATEGORIES.filter((c) => TOOLS.some((t) => t.category === c.id));
+const visibleCategory = (id) => (VISIBLE_CATEGORIES.some((c) => c.id === id) ? id : null);
 
 const STATUS_TONE = {
   New: 'tool-badge-new',
@@ -36,7 +39,7 @@ function ToolBox({ tool, query, saved, image }) {
 export default function ToolsDirectory({ memberId, category, savedPlans = {}, toolImages = {} }) {
   const query = memberId ? `?member_id=${encodeURIComponent(memberId)}` : '';
   const [search, setSearch] = useState('');
-  const [selected, setSelected] = useState(() => resolveToolCategory(category));
+  const [selected, setSelected] = useState(() => visibleCategory(resolveToolCategory(category)));
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -66,7 +69,7 @@ export default function ToolsDirectory({ memberId, category, savedPlans = {}, to
           />
         </div>
         <div className="tools-categories" role="group" aria-label="Filter by category">
-          {[null, ...TOOL_CATEGORIES].map((c) => (
+          {[null, ...VISIBLE_CATEGORIES].map((c) => (
             <button
               key={c?.id ?? 'all-tools'}
               type="button"
